@@ -26,6 +26,7 @@ That's it. No options to learn, no folder to pick. Run, watch the progress bar, 
 - [Building a binary to share](#building-a-binary-to-share)
 - [Project layout](#project-layout)
 - [Contributing](#contributing)
+- [Disclaimer](#disclaimer)
 - [License](#license)
 
 ---
@@ -202,6 +203,12 @@ Contributions are welcome. For anything more than a typo fix, please open an iss
 2. `uv sync` to install dependencies.
 3. Make your change and test against a real torrent (the [Sintel](https://webtorrent.io/free-torrents) magnet is a good neutral test).
 4. Open a PR with a clear description of the problem and the fix.
+
+## Disclaimer
+
+torx is a general-purpose BitTorrent client. BitTorrent is a content-agnostic peer-to-peer protocol used to distribute Linux distributions, scientific datasets, public-domain media (e.g. the Internet Archive), and many other legitimate works.
+
+You are responsible for ensuring you have the legal right to download and share any content you use this tool with. The authors and contributors do not host, endorse, or condone copyright infringement, and accept no liability for misuse.
 
 ## License
 
