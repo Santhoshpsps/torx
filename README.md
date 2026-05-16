@@ -22,6 +22,7 @@ That's it. No options to learn, no folder to pick. Run, watch the progress bar, 
 - [Using it](#using-it)
 - [Where things go](#where-things-go)
 - [Why it's fast](#why-its-fast)
+- [How torx compares to µTorrent](#how-torx-compares-to-µtorrent)
 - [Troubleshooting](#troubleshooting)
 - [Building a binary to share](#building-a-binary-to-share)
 - [Project layout](#project-layout)
@@ -162,6 +163,31 @@ torx is built on **libtorrent** — the same engine inside qBittorrent and Delug
 | Encryption enabled both directions | Required by some swarms; harmless otherwise |
 
 Rarest-piece-first + endgame mode + memory-mapped disk I/O are libtorrent defaults.
+
+## How torx compares to µTorrent
+
+torx is a command-line tool; µTorrent is a desktop GUI. They aren't drop-in replacements for each other, but if you're a µTorrent user weighing alternatives, here's an honest side-by-side.
+
+### Where torx is different
+
+- **No ads, no bundled offers, no telemetry.** torx is MIT-licensed and ships nothing other than the downloader itself. By contrast, µTorrent's free Windows builds have been ad-supported for years, and in 2015 the installer bundled the "Epic Scale" cryptocurrency miner — a decision that drew significant public criticism at the time.
+- **One command.** `torx <magnet>` is the entire interface. No first-run wizard, no settings panel, no upsells.
+- **Scriptable.** `--json` output and clean exit codes make torx easy to chain in shell pipelines or CI jobs. µTorrent is GUI-first.
+- **Throughput-tuned out of the box** — large socket buffers, generous disk queue, aggressive peer ramp (see [Why it's fast](#why-its-fast)). µTorrent's defaults are conservative.
+- **Modern macOS / Apple Silicon support.** torx runs natively on Python 3.12 on Apple Silicon. µTorrent's macOS client has seen limited maintenance in recent years.
+- **Resumes anywhere.** Re-run the same command from any folder and torx picks up where it left off — no "add torrent" dialog.
+
+### Where a GUI client wins
+
+- A graphical dashboard for managing many torrents at once, with categories, labels, and right-click menus.
+- Built-in RSS auto-download, scheduler, IP filtering, and a remote web UI.
+- Discoverable for non-technical users — no terminal required.
+
+### Fairer comparisons
+
+torx is more naturally compared against other CLI clients like `aria2c` or `transmission-cli`. If you want a GUI but share the concerns above about µTorrent's free builds, [qBittorrent](https://www.qbittorrent.org/) is a popular FOSS alternative — also built on libtorrent, no ads, actively maintained across macOS, Linux, and Windows.
+
+> µTorrent® is a trademark of Rainberry, Inc. References here are for comparison only; torx is not affiliated with, endorsed by, or sponsored by Rainberry, Inc. or BitTorrent, Inc.
 
 ## Troubleshooting
 
